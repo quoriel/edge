@@ -3,12 +3,40 @@ Features are optional extensions that add new capabilities to ForgeScript. They 
 
 ```js
 const edge = new QuorielEdge({
-    features: ["extractFunctions", "jsonDirectPass", "restArgSpread", "structureDefaults"]
+    features: ["beforeLogin", "extractFunctions", "jsonDirectPass", "restArgSpread", "structureDefaults"]
 });
 ```
 
 > [!NOTE]
 > Features are independent of each other - you can enable any of them in any order.
+
+## `beforeLogin`
+Calls the `beforeLogin` method of every extension right before the bot logs in to Discord.
+
+Without this feature, extensions only have `init`, which runs while the client is still being created and is not awaited.
+```js
+class MyExtension extends ForgeExtension {
+    name = "MyExtension";
+    description = "My extension";
+    version = "1.0.0";
+
+    init(client) {
+        this.load(__dirname + "/functions");
+    }
+
+    async beforeLogin(client) {
+        await this.openDatabase();
+    }
+}
+```
+
+Methods are called one by one in the order of the `extensions` array, and each one is awaited. Extensions without this method are skipped.
+
+> [!IMPORTANT]
+> If the method throws an error or never finishes, the bot will not log in.
+
+> [!NOTE]
+> The method runs on every `client.login()` call, including repeated ones.
 
 ## `extractFunctions`
 Allows you to declare regular JS functions directly in the command file and call them via `$call` - without the need to move logic into separate modules.
