@@ -28,7 +28,7 @@ export type InteractionType =
 /**
  * Optional patches applied through the `features` option.
  */
-export type FeatureName = "extractFunctions" | "jsonDirectPass" | "restArgSpread" | "structureDefaults"
+export type FeatureName = "beforeLogin" | "extractFunctions" | "jsonDirectPass" | "restArgSpread" | "structureDefaults"
 
 /**
  * A plain function declared at the top level of a command file.
